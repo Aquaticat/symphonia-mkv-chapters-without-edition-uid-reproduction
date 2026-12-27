@@ -30,7 +30,7 @@ jobs:
       - name: Build with Symphonia 0.6.1
         run: cargo build --release --locked
 
-      - name: Control: the file with EditionUID opens
+      - name: "Control: the file with EditionUID opens"
         run: ./target/release/repro fixtures/chapters-with-edition-uid.mkv
 
       - name: ffprobe reads the same files
@@ -39,7 +39,7 @@ jobs:
             ffprobe -v error -show_entries format=format_name,duration -of default=nw=1 "$file"
           done
 
-      - name: Expected: the file opens
+      - name: "Expected: the file opens"
         run: ./target/release/repro fixtures/chapters-without-edition-uid.mkv
 
   symphonia-main:
@@ -65,7 +65,7 @@ jobs:
           cp main/Cargo.lock Cargo.main.lock
           cargo build --release --locked --manifest-path main/Cargo.toml
 
-      - name: Control: the file with EditionUID opens
+      - name: "Control: the file with EditionUID opens"
         run: ./main/target/release/repro-main fixtures/chapters-with-edition-uid.mkv
 
       - name: ffprobe reads the same files
@@ -74,5 +74,5 @@ jobs:
             ffprobe -v error -show_entries format=format_name,duration -of default=nw=1 "$file"
           done
 
-      - name: Expected: the file opens against Symphonia main
+      - name: "Expected: the file opens against Symphonia main"
         run: ./main/target/release/repro-main fixtures/chapters-without-edition-uid.mkv
